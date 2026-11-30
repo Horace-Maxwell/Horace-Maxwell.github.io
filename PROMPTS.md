@@ -29,3 +29,7 @@ Result: the assistant built index.html, style.css, script.js and README.md from 
 ## 4. "可以发布" (ready to publish)
 
 I previewed the site in light mode, dark mode and at phone width and made no follow-up edits before publishing. Result: the assistant created the public repository Horace-Maxwell.github.io, pushed these files and turned on GitHub Pages.
+
+## 5. Fix found while testing the live site
+
+On a phone-width screen the first project card stayed invisible until I scrolled a little, because a tall card never had 12% of itself on screen at first. Result: the assistant lowered the fade-in trigger to 5% in script.js and pushed the fix.

@@ -49,7 +49,7 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);         // only needs to happen once
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.05 }); // 5% of a card in view is enough; tall cards on phones never reach a bigger share at first
 
   revealItems.forEach(function (item) { observer.observe(item); });
 } else {
