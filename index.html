@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!--
+  index.html — the whole website is this one page.
+  It is split into: header (top bar), intro, projects, about, contact, footer.
+  Styling lives in style.css; the dark-mode button and fade-in effect live in script.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page scale properly on phones instead of showing a tiny desktop page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horace Dong · I build AI products that show their work</title>
+  <meta name="description" content="Horace Dong, sophomore at Carnegie Mellon's Tepper School of Business. AI products that cite their sources, check their own claims, and say what they cannot do.">
+  <!-- An empty icon, so browsers don't ask the server for a missing favicon.ico -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+
+  <!--
+    This tiny script runs BEFORE the page is drawn, so a visitor who picked dark mode
+    last time never sees a white flash. It reads the saved choice (if any) and marks
+    the page as light or dark. With no saved choice, style.css follows the device setting.
+  -->
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) { /* localStorage can be blocked; then we just follow the device */ }
+    // Tells style.css that JavaScript works, so cards may start hidden and fade in.
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+
+  <!-- Skip link: lets keyboard users jump past the header straight to the content -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER: stays at the top while you scroll ============ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Horace Dong</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <!-- The light/dark button. script.js updates its label and pressed state. -->
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ INTRO ============ -->
+    <section class="intro" id="top">
+      <p class="intro-name">Horace Dong</p>
+      <h1>I build AI products that show their work.</h1>
+      <p class="intro-sub">Sophomore at Carnegie Mellon's Tepper School of Business. I make AI tools that cite their sources, check their own claims, and say what they cannot do.</p>
+      <div class="intro-actions">
+        <a class="button button-primary" href="#projects">See projects</a>
+        <a class="button button-secondary" href="mailto:maxwelldhx@gmail.com">Email me</a>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS: three cards ============ -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <!-- ----- Card 1: Receipts ----- -->
+      <article class="card reveal">
+        <!-- Illustration: a receipt with a check mark (drawn in SVG so it changes colour with dark mode) -->
+        <div class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 200 160">
+            <path class="ill-fill ill-line" d="M58 20 H138 V128 L128 136 L118 128 L108 136 L98 128 L88 136 L78 128 L68 136 L58 128 Z"/>
+            <path class="ill-line" d="M73 44 H123 M73 61 H123 M73 78 H108 M73 95 H116"/>
+            <circle class="ill-fill ill-accent" cx="140" cy="112" r="22"/>
+            <path class="ill-accent" d="M130 112 l7 7 l14 -15"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Receipts: sourced weekly stock briefs</h3>
+          <p><strong>What it is.</strong> Every Monday, Receipts reads last week's SEC filings and news for a 10-stock watchlist and writes a short brief for a student-managed fund analyst. Each brief gives a call against the S&amp;P 500 for the next 20 trading days (bullish, neutral or bearish), a confidence level, and the evidence on both sides. Code checks that every quote appears word for word in its source, and that every number comes from the quote or the price data. A person still makes the decision; it never trades or gives price targets.</p>
+          <p><strong>Why I built it.</strong> It grew out of NewsBot, a personal bot I run that collects news across AI, world, finance and tech every morning and sends me a summary. Receipts was my attempt to turn that kind of digest into something an analyst could actually work from, which meant every claim had to be checkable.</p>
+          <p><strong>What happened.</strong> In the midpoint test (10 cases, 3 runs each), all 30 briefs matched their sources, the agent ignored planted instructions in 15 of 15 runs, and it flagged all 4 critical events in every run. Passing everything mostly told us the cases were too easy, so the final test set is adversarial.</p>
+          <p><strong>What I used.</strong> Claude, Python, Streamlit, SEC EDGAR, GDELT news, Yahoo Finance prices, FRED.</p>
+          <p class="card-note">Team project with Kevin Wang · 70-445 AI for Business Leaders, Carnegie Mellon</p>
+          <div class="card-links">
+            <a class="button button-primary" href="https://receipts-70445.streamlit.app/" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of Receipts (opens in a new tab)</span></a>
+            <a class="button button-secondary" href="https://github.com/Horace-Maxwell/receipts-70445" target="_blank" rel="noopener">Code<span class="visually-hidden"> for Receipts (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ----- Card 2: Horosa Skill ----- -->
+      <article class="card reveal">
+        <!-- Illustration: a circular chart with a small "source" card attached -->
+        <div class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 200 160">
+            <circle class="ill-line" cx="78" cy="80" r="54"/>
+            <circle class="ill-line" cx="78" cy="80" r="36"/>
+            <path class="ill-line" d="M114.0 80.0 L132.0 80.0 M109.2 98.0 L124.8 107.0 M96.0 111.2 L105.0 126.8 M78.0 116.0 L78.0 134.0 M60.0 111.2 L51.0 126.8 M46.8 98.0 L31.2 107.0 M42.0 80.0 L24.0 80.0 M46.8 62.0 L31.2 53.0 M60.0 48.8 L51.0 33.2 M78.0 44.0 L78.0 26.0 M96.0 48.8 L105.0 33.2 M109.2 62.0 L124.8 53.0"/>
+            <circle class="ill-dot" cx="94" cy="68" r="5"/>
+            <path class="ill-accent ill-dash" d="M98 72 L138 96"/>
+            <rect class="ill-fill ill-accent" x="132" y="92" width="52" height="40" rx="6"/>
+            <path class="ill-accent" d="M141 104 H175 M141 114 H168 M141 124 H160"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>Horosa Skill: AI that runs the calculation instead of guessing</h3>
+          <p><strong>What it is.</strong> An open-source tool layer that lets AI assistants such as Claude, ChatGPT and Codex call 119 real techniques from Horosa, a desktop app for astrology and Chinese metaphysics, on the user's own machine and offline. The AI does not make up the chart. It calls the engine, gets a structured result, and has to ask the user for any missing setting (time, place, time zone and so on) before it runs.</p>
+          <p><strong>Why I built it.</strong> I wanted AI to stop making things up, and I wanted anyone to be able to study these traditions with a systematic, checkable method: the same inputs always give the same result, and every claim can be traced back to how it was computed.</p>
+          <p><strong>What happened.</strong> 541 GitHub stars and 97 forks (as of November 2026); 8,199 automated tests; a 125-case benchmark that includes adversarial cases such as a wrong chart and a user pushing for flattery. Released for macOS and Windows, and a hosted version is listed in the ChatGPT plugin directory.</p>
+          <p><strong>What I used.</strong> Python, the Model Context Protocol (MCP), a JSON-first command-line tool, GitHub Actions, and Claude Code for much of the development.</p>
+          <p class="card-note">Personal project</p>
+          <div class="card-links">
+            <a class="button button-primary" href="https://chatgpt.com/plugins/plugin_asdk_app_6aee791ab12481918a546e97d0d69a2b" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of Horosa in ChatGPT (opens in a new tab)</span></a>
+            <a class="button button-secondary" href="https://github.com/Horace-Maxwell/horosa-skill" target="_blank" rel="noopener">Code<span class="visually-hidden"> for Horosa Skill (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ----- Card 3: UI-Evaluator ----- -->
+      <article class="card reveal">
+        <!-- Illustration: a browser window with a magnifying glass over it -->
+        <div class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 200 160">
+            <rect class="ill-fill ill-line" x="22" y="24" width="140" height="104" rx="8"/>
+            <path class="ill-line" d="M22 42 H162"/>
+            <circle class="ill-dot-grey" cx="33" cy="33" r="3"/>
+            <circle class="ill-dot-grey" cx="43" cy="33" r="3"/>
+            <circle class="ill-dot-grey" cx="53" cy="33" r="3"/>
+            <path class="ill-line" d="M36 58 H110 M36 70 H92"/>
+            <rect class="ill-line" x="36" y="84" width="36" height="28" rx="4"/>
+            <rect class="ill-line" x="80" y="84" width="36" height="28" rx="4"/>
+            <circle class="ill-fill ill-accent" cx="140" cy="100" r="24"/>
+            <path class="ill-accent ill-thick" d="M157 117 L178 138"/>
+            <path class="ill-accent" d="M130 100 l7 7 l13 -14"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>UI-Evaluator: a method for AI-built web pages, not just taste</h3>
+          <p><strong>What it is.</strong> An Agent Skill and Claude Code plugin. When a coding agent builds or reviews a web page, it starts from who the users are and what each page is for, checks the rendered page in a real browser (accessibility, contrast, layout, AI-template tells), has separate reviewers who never saw the builder's reasoning judge the design, and fixes one verified problem at a time.</p>
+          <p><strong>Why I built it.</strong> I wanted AI-built pages to stop looking the same. After taking Designing Human Centered Software (05-391) at CMU, I wanted to put methods from that course, such as heuristic evaluation and cognitive walkthroughs, to work in a tool people actually use.</p>
+          <p><strong>What happened.</strong> On six test pages it found all 51 planted defects with no false alarms on the clean page. In a benchmark of 22 builds, pages made with it had no hard AI tells and no invented details, while most pages made without it did. It is honest about the limits too: in blind comparisons people still preferred the unaided page's looks more often, and it costs about 2.7× the tokens.</p>
+          <p><strong>What I used.</strong> Node.js, Playwright, axe-core, Claude Code plugins and subagents.</p>
+          <p class="card-note">Personal project</p>
+          <div class="card-links">
+            <a class="button button-primary" href="https://github.com/Horace-Maxwell/UI-Evaluator#before-and-after" target="_blank" rel="noopener">See before / after<span class="visually-hidden"> for UI-Evaluator (opens in a new tab)</span></a>
+            <a class="button button-secondary" href="https://github.com/Horace-Maxwell/UI-Evaluator" target="_blank" rel="noopener">Code<span class="visually-hidden"> for UI-Evaluator (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about reveal" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I'm a sophomore at Carnegie Mellon's Tepper School of Business. Outside of building things, I read philosophy and psychoanalysis.</p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact reveal" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <ul class="contact-list">
+        <li><span class="contact-label">Email</span> <a href="mailto:maxwelldhx@gmail.com">maxwelldhx@gmail.com</a></li>
+        <li><span class="contact-label">GitHub</span> <a href="https://github.com/Horace-Maxwell" target="_blank" rel="noopener">github.com/Horace-Maxwell<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>Built with Claude Code from a written spec. The spec and every prompt are in the <a href="https://github.com/Horace-Maxwell/Horace-Maxwell.github.io" target="_blank" rel="noopener">repository<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+    <p>© 2026 Horace Dong</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
