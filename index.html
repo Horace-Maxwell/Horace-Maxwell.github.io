@@ -73,7 +73,7 @@
       </div>
     </section>
 
-    <!-- ============ PROJECTS: three cards ============ -->
+    <!-- ============ PROJECTS: four cards ============ -->
     <section class="projects" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
 
@@ -102,7 +102,32 @@
         </div>
       </article>
 
-      <!-- ----- Card 2: Horosa Skill ----- -->
+      <!-- ----- Card 2: FactPack ----- -->
+      <article class="card reveal">
+        <!-- Illustration: a chat bubble holding a short brief, with a small morning sun -->
+        <div class="card-art" aria-hidden="true">
+          <svg viewBox="0 0 200 160">
+            <path class="ill-fill ill-line" d="M30 34 Q30 24 40 24 H150 Q160 24 160 34 V102 Q160 112 150 112 H86 L60 134 V112 H40 Q30 112 30 102 Z"/>
+            <path class="ill-line" d="M50 48 H120 M50 68 H104 M50 88 H96"/>
+            <circle class="ill-fill ill-accent" cx="160" cy="36" r="16"/>
+            <path class="ill-accent" d="M160 10 V4 M184 36 H190 M178 18 L183 13 M142 18 L137 13"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3>FactPack: A personal daily briefing agent that reads ~400 sources overnight</h3>
+          <p><strong>What it is.</strong> FactPack is an Apache-2.0, self-hosted personal daily news briefing agent. It reads ~400 sources overnight and delivers one short brief with source links to Discord, Telegram, or WhatsApp each morning for under US$1 a day. Numbers are checked against those sources, and an agent skill supports Claude Code and Codex.</p>
+          <p><strong>Why I built it.</strong> I wanted one short morning brief across the sources I follow without checking dozens of feeds or taking AI summaries on faith. I built NewsBot as my own morning bot first, then open-sourced it as FactPack so anyone can self-host their own.</p>
+          <p><strong>What happened.</strong> NewsBot has run in production since October 2026 (47 days, 44 on time), with a published baseline of 64.7% must-cover recall and 4.9% unsupported fact sentences. FactPack ships with 109 automated tests, a 2-second offline demo, and a README in 8 languages.</p>
+          <p><strong>What I used.</strong> Python, DeepSeek, RSSHub, trafilatura, GitHub Actions, Claude Code.</p>
+          <p class="card-note">Personal project</p>
+          <div class="card-links">
+            <a class="button button-primary" href="https://github.com/Horace-Maxwell/factpack#-see-the-guards-work" target="_blank" rel="noopener">Try the demo<span class="visually-hidden"> of FactPack (opens in a new tab)</span></a>
+            <a class="button button-secondary" href="https://github.com/Horace-Maxwell/factpack" target="_blank" rel="noopener">Code<span class="visually-hidden"> for FactPack (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ----- Card 3: Horosa Skill ----- -->
       <article class="card reveal">
         <!-- Illustration: a circular chart with a small "source" card attached -->
         <div class="card-art" aria-hidden="true">
@@ -130,7 +155,7 @@
         </div>
       </article>
 
-      <!-- ----- Card 3: UI-Evaluator ----- -->
+      <!-- ----- Card 4: UI-Evaluator ----- -->
       <article class="card reveal">
         <!-- Illustration: a browser window with a magnifying glass over it -->
         <div class="card-art" aria-hidden="true">
